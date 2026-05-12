@@ -1,13 +1,13 @@
 let tasks = [];
 let filter = "all";
 
-// 🔄 start aplikacji
+//  start aplikacji
 window.onload = function () {
     loadTasks();
     renderTasks();
 };
 
-// ➕ DODAWANIE ZADANIA
+//  DODAWANIE ZADANIA
 function addTask() {
     let input = document.getElementById("taskInput");
     let taskText = input.value;
@@ -34,21 +34,21 @@ function addTask() {
     input.value = "";
 }
 
-// ✔ TOGGLE (zrobione / niezrobione)
+//  TOGGLE (zrobione / niezrobione)
 function toggleTask(index) {
     tasks[index].done = !tasks[index].done;
     saveTasks();
     renderTasks();
 }
 
-// 🗑 USUWANIE
+//  USUWANIE
 function deleteTask(index) {
     tasks.splice(index, 1);
     saveTasks();
     renderTasks();
 }
 
-// ✏️ EDYCJA
+//  EDYCJA
 function editTask(index) {
     let newText = prompt("Edytuj zadanie:", tasks[index].text);
 
@@ -59,25 +59,25 @@ function editTask(index) {
     renderTasks();
 }
 
-// 🔍 FILTRY
+//  FILTRY
 function setFilter(type) {
     filter = type;
     renderTasks();
 }
 
-// 🌙 DARK MODE
+//  DARK MODE
 function toggleDarkMode() {
     document.body.classList.toggle("dark");
 }
 
-// 📋 RENDER LISTY
+//  RENDER LISTY
 function renderTasks() {
     let list = document.getElementById("taskList");
     list.innerHTML = "";
 
     tasks.forEach((task, index) => {
 
-        // 🔍 FILTRY
+        //  FILTRY
         if (filter === "active" && task.done) return;
         if (filter === "done" && !task.done) return;
 
@@ -88,7 +88,7 @@ function renderTasks() {
             toggleTask(index);
         };
 
-        // 📝 TEKST
+        //  TEKST
         let span = document.createElement("span");
         span.textContent = task.text;
 
@@ -99,7 +99,7 @@ function renderTasks() {
 
         li.appendChild(span);
 
-        // 🎯 PRIORYTET
+        //  PRIORYTET
         if (task.priority === "high") {
             li.style.borderLeft = "5px solid red";
         } else if (task.priority === "medium") {
@@ -108,7 +108,7 @@ function renderTasks() {
             li.style.borderLeft = "5px solid green";
         }
 
-        // 📅 DATA
+        //  DATA
         if (task.date) {
             let dateObj = new Date(task.date);
             let prettyDate = dateObj.toLocaleDateString("pl-PL");
@@ -120,7 +120,7 @@ function renderTasks() {
             li.appendChild(dateSpan);
         }
 
-        // ✏️ EDYCJA
+        //  EDYCJA
         let editBtn = document.createElement("button");
         editBtn.textContent = "Edytuj";
 
@@ -145,12 +145,12 @@ function renderTasks() {
     });
 }
 
-// 💾 ZAPIS
+//  ZAPIS
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// 📥 WCZYTANIE
+//  WCZYTANIE
 function loadTasks() {
     let data = localStorage.getItem("tasks");
     if (data) {
