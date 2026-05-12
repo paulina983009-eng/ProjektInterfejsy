@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Task Manager</h1>
+
+<!--  DARK MODE -->
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<!--  INPUT + PRIORYTET + DATA -->
+<div style="margin: 15px;">
+
+    <input id="taskInput" type="text" placeholder="Nowe zadanie">
+
+    <select id="prioritySelect">
+        <option value="low">Niski</option>
+        <option value="medium">Średni</option>
+        <option value="high">Wysoki</option>
+    </select>
+
+    <input type="date" id="taskDate">
+
+    <button onclick="addTask()">Dodaj</button>
+</div>
+
+<!-- FILTRY -->
+<div style="margin: 20px;">
+    <button onclick="setFilter('all')">Wszystkie</button>
+    <button onclick="setFilter('active')">Aktywne</button>
+    <button onclick="setFilter('done')">Zrobione</button>
+</div>
+
+<!-- LISTA -->
+<ul id="taskList"></ul>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
